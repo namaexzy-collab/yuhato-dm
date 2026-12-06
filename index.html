@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#fdf8f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘도맛쓰고 · 다현 효도·심부름 쿠폰샵">
+<meta property="og:description" content="엄마 · 아빠 · 언니 전용 효도 &amp; 심부름 쿠폰샵">
+<meta property="og:url" content="https://namaexzy-collab.github.io/oneuldomassgo/">
+<title>오늘도맛쓰고 · 다현 효도·심부름 쿠폰샵</title>
+<style>
+  :root {
+    --bg: #fdf8f2;
+    --card: #ffffff;
+    --ink: #2a1e17;
+    --muted: #7a665a;
+    --accent: #c47335;
+    --accent-soft: #f6e7d8;
+    --line: #eadfd3;
+    --ok: #2e7d4f;
+    --ok-bg: #e7f4ec;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --shadow: 0 8px 24px rgba(42, 30, 23, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181310;
+      --card: #241c17;
+      --ink: #f6efe8;
+      --muted: #b4a294;
+      --accent: #e08e4c;
+      --accent-soft: #36261b;
+      --line: #3a2d24;
+      --ok: #5cd08a;
+      --ok-bg: #173322;
+      --warn: #fbbf24;
+      --warn-bg: #352811;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  .promo-strip {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    padding: 8px 12px;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px calc(98px + env(safe-area-inset-bottom));
+  }
+  .header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 24px;
+    margin: 0;
+  }
+  .brand-sub { color: var(--muted); font-size: 13px; margin: 3px 0 0; }
+  .ship-pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .cat-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    min-width: 0;
+    margin-bottom: 14px;
+  }
+  .cat-pill {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .product {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .prod-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .prod-emoji {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .badge {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .product-name { font-size: 17px; font-weight: 800; margin: 0; }
+  .product-desc { font-size: 13px; color: var(--muted); margin: 0; }
+  .opt-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .product-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .price { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .add-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .cart-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-width: 936px;
+    margin: 0 auto;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    z-index: 30;
+  }
+  .cart-bar.hidden { display: none; }
+  .cart-bar-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .panel h2 { margin: 0 0 12px; font-size: 17px; }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart-item:last-child { border-bottom: none; }
+  .qty-box { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .receipt-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 800;
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .who-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .who-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .who-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .chip-btn {
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field input, .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .submit-btn {
+    width: 100%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .bank-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+  .bank-acc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 4px 0;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .kakao-copy {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    margin-top: 10px;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .order-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+  .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .status-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .mini-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .mini-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 60;
+    display: none;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="promo-strip">💆‍♀️ 엄마·아빠·언니 전용 · 🍳 음식·디저트는 재료 구매로 당일~2일 소요</div>
+<div class="wrap">
+  <div class="header">
+    <div class="brand-row">
+      <div>
+        <h1 class="brand-title">🏠 오늘도맛쓰고</h1>
+        <p class="brand-sub">어깨 안마 · 거실 청소 · 설거지 · 심부름 · 집밥·디저트 (음식은 재료 준비로 당일~2일 소요)</p>
+      </div>
+      <div class="ship-pill">⚡ 집안 출동 무료</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="menu">쿠폰 메뉴</button>
+      <button class="tab-btn" data-tab="cart">장바구니·주문</button>
+      <button class="tab-btn" data-tab="orders" id="ordersTabBtn">접수 내역</button>
+    </div>
+  </div>
+
+  <div id="view-menu">
+    <div class="cat-row" id="catRow">
+      <button class="cat-pill active" data-cat="전체">전체 (15)</button>
+      <button class="cat-pill" data-cat="음식·간식">🍳 음식·간식</button>
+      <button class="cat-pill" data-cat="안마">💆‍♀️ 안마</button>
+      <button class="cat-pill" data-cat="청소">🧹 청소</button>
+      <button class="cat-pill" data-cat="심부름">🏃‍♀️ 심부름</button>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <div id="view-cart" style="display:none;">
+    <div class="panel">
+      <h2>🛒 고른 쿠폰</h2>
+      <div id="cartList"></div>
+      <div id="cartSummary" style="display:none;">
+        <div class="receipt-total"><span>총 합계 (집안 무료배달)</span><span id="sumTotal">0원</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="checkoutPanel" style="display:none;">
+      <h2>🙋‍♀️ 누가 주문하세요?</h2>
+      <div class="who-row" id="whoRow">
+        <button class="who-btn" data-who="엄마">👩 엄마</button>
+        <button class="who-btn" data-who="아빠">👨 아빠</button>
+        <button class="who-btn" data-who="언니">👧 언니</button>
+      </div>
+      <div class="field"><label>주문하는 분 이름 *</label><input id="fName" placeholder="위에서 누르거나 직접 적기"></div>
+      <div class="field">
+        <label>요청사항 (어디 가서 뭐 살지 / 언제·어떻게 해 줄지)</label>
+        <div class="chip-row" id="memoChips">
+          <button type="button" class="chip-btn" data-memo="지금 바로 해줘!">지금 바로</button>
+          <button type="button" class="chip-btn" data-memo="오늘 저녁에 부탁해">오늘 저녁</button>
+          <button type="button" class="chip-btn" data-memo="편의점에서 사와줘: ">편의점 심부름</button>
+          <button type="button" class="chip-btn" data-memo="마트에서 사와줘: ">마트 심부름</button>
+          <button type="button" class="chip-btn" data-memo="조금 세게 주물러줘">세게 안마</button>
+        </div>
+        <textarea id="fMemo" rows="2" placeholder="예: GS25에서 바나나우유 2개 사와줘 / 거실 구석까지 싹 청소 / 8시에 안마 해줘"></textarea>
+      </div>
+      <button class="submit-btn" id="placeOrderBtn">주문서 보내기</button>
+      <div id="kakaoPreviewWrap" style="margin-top:12px;">
+        <div style="font-size:12px;color:var(--muted);font-weight:700;">👇 카톡으로 바로 복붙해 보낼 주문서 (길게 눌러 복사)</div>
+        <div class="kakao-copy" id="kakaoText"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="justOrderedPanel" style="display:none;">
+      <h2>💛 다현이한테 주문 들어갔어요!</h2>
+      <div class="bank-box">
+        <div style="font-size:12px;font-weight:700;">입금 계좌 (토스뱅크 · 예금주 정다현)</div>
+        <div class="bank-acc">1908-9305-1446</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">계좌번호 길게 눌러 복사 · 또는 현금/직접 송금</div>
+        <div style="font-size:15px;font-weight:800;">금액: <span id="orderedTotal">0원</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-orders" style="display:none;">
+    <div class="panel">
+      <div style="font-size:12px;color:var(--muted);font-weight:700;">입금 계좌</div>
+      <div style="font-size:15px;font-weight:800;user-select:all;-webkit-user-select:all;">토스뱅크 1908-9305-1446 (예금주 정다현)</div>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<div class="cart-bar hidden" id="cartBar">
+  <div>
+    <div style="font-size:12px;opacity:0.85;" id="barCount">0개 담김</div>
+    <div style="font-size:15px;font-weight:800;" id="barTotal">0원</div>
+  </div>
+  <button class="cart-bar-btn" id="goCartBtn">주문서 쓰기</button>
+</div>
+
+<script>window.initialData = {"shop": {"name": "오늘도맛쓰고", "tagline": "엄마 · 아빠 · 언니 전용 효도 & 심부름 쿠폰샵", "bank": "토스뱅크", "account": "1908-9305-1446", "holder": "정다현", "shipping_fee": 0}, "products": [{"id": "shoulder", "cat": "안마", "name": "어깨 집중 안마", "sub": "10분당 1,000원 · 뭉친 어깨 싹 풀어드림", "origin": "다현 직영 · 정성 100%", "price": 1000, "badge": "인기 1위", "rating": "5.0", "reviews": 99, "emoji": "💆‍♀️", "desc": "딱 10분에 천 원! 뭉친 어깨와 목 뒤를 정성껏 주물러 드립니다.", "options": ["10분 (1,000원)", "20분 (2,000원)", "30분 풀코스 (3,000원)"], "prices": {"10분 (1,000원)": 1000, "20분 (2,000원)": 2000, "30분 풀코스 (3,000원)": 3000}}, {"id": "livingroom", "cat": "청소", "name": "거실 깔끔 청소", "sub": "기본 2,000원 · 청소기 + 물걸레/정리", "origin": "우리집 거실 전용", "price": 2000, "badge": "BEST", "rating": "4.9", "reviews": 45, "emoji": "🧹", "desc": "어질러진 거실 물건 정리부터 바닥 청소까지 한 번에 끝내 드려요.", "options": ["거실 기본 청소 (2,000원)", "거실 + 현관 정리 (3,500원)"], "prices": {"거실 기본 청소 (2,000원)": 2000, "거실 + 현관 정리 (3,500원)": 3500}}, {"id": "dishes", "cat": "청소", "name": "설거지 대행", "sub": "기본 700원 · 뽀드득 깔끔 마감", "origin": "싱크대 100% 클린", "price": 700, "badge": "초가성비", "rating": "4.9", "reviews": 62, "emoji": "🍽️", "desc": "밥 먹고 귀찮은 설거지, 700원에 바로 대신 해치워 드려요!", "options": ["일반 설거지 (700원)", "냄비·프라이팬 포함 (1,500원)"], "prices": {"일반 설거지 (700원)": 700, "냄비·프라이팬 포함 (1,500원)": 1500}}, {"id": "errand", "cat": "심부름", "name": "만능 심부름 대행", "sub": "기본 5,000원 · 편의점·마트·택배", "origin": "신속 출동", "price": 5000, "badge": "특급출동", "rating": "5.0", "reviews": 28, "emoji": "🏃‍♀️", "desc": "비 오거나 나가기 귀찮을 때! 편의점·마트·약국·택배 수령 다 다녀옵니다.", "options": ["동네 심부름 1회 (5,000원)", "조금 먼 곳 심부름 (7,000원)"], "prices": {"동네 심부름 1회 (5,000원)": 5000, "조금 먼 곳 심부름 (7,000원)": 7000}}, {"id": "laundry", "cat": "청소", "name": "빨래 개기 & 방 정리", "sub": "기본 1,500원 · 각 잡아서 정리", "origin": "건조대 철수 전문", "price": 1500, "badge": "추천", "rating": "4.8", "reviews": 33, "emoji": "👕", "desc": "산처럼 쌓인 마른 빨래 깔끔하게 개서 옷장까지 넣어 드립니다.", "options": ["빨래 개기만 (1,500원)", "개기 + 서랍 정리 (2,500원)"], "prices": {"빨래 개기만 (1,500원)": 1500, "개기 + 서랍 정리 (2,500원)": 2500}}, {"id": "trash", "cat": "심부름", "name": "분리수거 & 쓰레기 버리기", "sub": "기본 1,500원 · 음식물·재활용 싹", "origin": "냄새 차단 완료", "price": 1500, "badge": "귀차니즘해결", "rating": "5.0", "reviews": 41, "emoji": "♻️", "desc": "제일 귀찮은 분리수거랑 음식물 쓰레기, 말만 하시면 바로 들고 나갑니다!", "options": ["1회 싹 버리기 (1,500원)", "일주일 정기권 3회 (4,000원)"], "prices": {"1회 싹 버리기 (1,500원)": 1500, "일주일 정기권 3회 (4,000원)": 4000}}, {"id": "leg", "cat": "안마", "name": "종아리·발 피로 안마", "sub": "10분 1,500원 · 퇴근 후 강추", "origin": "아빠·엄마 최애", "price": 1500, "badge": "힐링", "rating": "4.9", "reviews": 24, "emoji": "🦶", "desc": "하루 종일 서 있거나 걸어서 부은 다리·발바닥을 시원하게 풀어 드려요.", "options": ["10분 (1,500원)", "20분 (3,000원)"], "prices": {"10분 (1,500원)": 1500, "20분 (3,000원)": 3000}}, {"id": "roomservice", "cat": "심부름", "name": "집안 룸서비스 (물·커피·간식)", "sub": "500원 · 소파에서 손가락만 까딱", "origin": "방문 앞 특송", "price": 500, "badge": "꿀팁", "rating": "5.0", "reviews": 57, "emoji": "☕", "desc": "누워서 움직이기 싫을 때! 시원한 물·커피·간식 딱 대령해 드립니다.", "options": ["물/음료 배달 (500원)", "커피 타서 배달 (1,000원)"], "prices": {"물/음료 배달 (500원)": 500, "커피 타서 배달 (1,000원)": 1000}}, {"id": "ramen", "cat": "음식·간식", "name": "라면 꼬들꼬들 끓여주기", "sub": "1,000원 · 물 조절 완벽 장인", "origin": "다현 셰프 특제", "price": 1000, "badge": "인기", "rating": "5.0", "reviews": 74, "emoji": "🍜", "desc": "설거지까지 포함! 면발 딱 좋게 계란 풀거나 안 풀거나 취향대로 끓여 드려요.", "options": ["기본 라면 (1,000원)", "계란+파+치즈 풀토핑 (1,500원)"], "prices": {"기본 라면 (1,000원)": 1000, "계란+파+치즈 풀토핑 (1,500원)": 1500}}, {"id": "eggspam", "cat": "음식·간식", "name": "계란후라이 / 계란말이 & 스팸", "sub": "1,000원 · 밥반찬 급할 때 딱", "origin": "노릇노릇 갓 구움", "price": 1000, "badge": "밥도둑", "rating": "4.9", "reviews": 38, "emoji": "🍳", "desc": "반숙/완숙 취향 맞춰서 따끈한 계란요리랑 스팸 구워 드려요.", "options": ["계란후라이 2개 (1,000원)", "도톰 계란말이 or 스팸세트 (1,500원)"], "prices": {"계란후라이 2개 (1,000원)": 1000, "도톰 계란말이 or 스팸세트 (1,500원)": 1500}}, {"id": "toast", "cat": "음식·간식", "name": "달달 버터 토스트 / 프렌치토스트", "sub": "1,000원 · 아침·간식 강추", "origin": "홈카페 스타일", "price": 1000, "badge": "달달", "rating": "4.9", "reviews": 29, "emoji": "🥪", "desc": "설탕·버터 솔솔 뿌린 토스트나 촉촉한 프렌치토스트 만들어 드려요.", "options": ["토스트 1인분 (1,000원)", "토스트 + 커피/우유 세트 (1,500원)"], "prices": {"토스트 1인분 (1,000원)": 1000, "토스트 + 커피/우유 세트 (1,500원)": 1500}}, {"id": "friedrice", "cat": "음식·간식", "name": "김치볶음밥 / 떡볶이 야식", "sub": "1,000원 · 한 끼 든든하게", "origin": "즉석 조리", "price": 1000, "badge": "든든함", "rating": "5.0", "reviews": 31, "emoji": "🥘", "desc": "배고플 때 바로 볶아주는 김치볶음밥(반숙 올려드림) 또는 매콤달콤 떡볶이!", "options": ["1인분 (1,000원)", "2인분 푸짐하게 (2,000원)"], "prices": {"1인분 (1,000원)": 1000, "2인분 푸짐하게 (2,000원)": 2000}}, {"id": "homecake", "cat": "음식·간식", "name": "다현 수제 바치케 / 로투스 케이크", "sub": "가족 특가 1,000원 · 직접 구운 디저트", "origin": "100% 국내산 정성", "price": 1000, "badge": "시그니처", "rating": "5.0", "reviews": 52, "emoji": "🍰", "desc": "다현이가 직접 구워 주는 꾸덕 바스크 치즈케이크 또는 로투스 케이크!", "options": ["1~2조각 가족특가 (1,000원)", "미니 홀 케이크 1판 (2,000원)"], "prices": {"1~2조각 가족특가 (1,000원)": 1000, "미니 홀 케이크 1판 (2,000원)": 2000}}, {"id": "dinner", "cat": "음식·간식", "name": "오늘 저녁 한 상 만들어주기", "sub": "1,700원 · 밥·국·반찬까지 차려드림", "origin": "퇴근 후 힐링", "price": 1700, "badge": "효도 끝판왕", "rating": "5.0", "reviews": 19, "emoji": "🍚", "desc": "엄마·아빠 퇴근하고 오셨을 때 밥이랑 반찬 따끈하게 차려 놓는 저녁 한 상 쿠폰!", "options": ["1~2인 저녁 상 (1,700원)", "온 가족 저녁 한 상 (3,400원)"], "prices": {"1~2인 저녁 상 (1,700원)": 1700, "온 가족 저녁 한 상 (3,400원)": 3400}}, {"id": "customdessert", "cat": "음식·간식", "name": "원하는 디저트 맞춤 만들어주기", "sub": "1,700원 · 쿠키·스콘·케이크 등 요청대로", "origin": "커스텀 주문제작", "price": 1700, "badge": "맞춤제작", "rating": "5.0", "reviews": 27, "emoji": "🧁", "desc": "요청사항에 먹고 싶은 디저트(스콘, 쿠키, 카스테라, 탕후루 등) 적으면 만들어 드려요!", "options": ["1인분 맞춤 제작 (1,700원)", "가족 다 같이 넉넉히 (3,400원)"], "prices": {"1인분 맞춤 제작 (1,700원)": 1700, "가족 다 같이 넉넉히 (3,400원)": 3400}}]};</script>
+<script>
+(function() {
+  const initial = window.initialData || {};
+  const products = initial.products || [];
+  let role = "owner";
+  let currentCat = "전체";
+
+  let cart = [];
+  try { cart = JSON.parse(sessionStorage.getItem("home_shop_cart") || "[]"); } catch (e) { cart = []; }
+  function saveCart() { try { sessionStorage.setItem("home_shop_cart", JSON.stringify(cart)); } catch (e) {} }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+  }
+  function fmt(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "";
+    const list = products.filter(p => currentCat === "전체" || p.cat === currentCat);
+
+    list.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product";
+
+      const top = document.createElement("div");
+      top.className = "prod-top";
+      const em = document.createElement("div");
+      em.className = "prod-emoji";
+      em.textContent = p.emoji || "✨";
+      top.appendChild(em);
+      if (p.badge) {
+        const b = document.createElement("span");
+        b.className = "badge";
+        b.textContent = p.badge;
+        top.appendChild(b);
+      }
+
+      const h3 = document.createElement("h3");
+      h3.className = "product-name";
+      h3.textContent = p.name;
+
+      const desc = document.createElement("p");
+      desc.className = "product-desc";
+      desc.textContent = p.desc;
+
+      const sel = document.createElement("select");
+      sel.className = "opt-select";
+      (p.options || []).forEach(opt => {
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        sel.appendChild(o);
+      });
+
+      const foot = document.createElement("div");
+      foot.className = "product-foot";
+      const priceEl = document.createElement("span");
+      priceEl.className = "price";
+      priceEl.textContent = fmt((p.prices && p.prices[sel.value]) || p.price);
+      sel.addEventListener("change", () => {
+        priceEl.textContent = fmt((p.prices && p.prices[sel.value]) || p.price);
+      });
+
+      const btn = document.createElement("button");
+      btn.className = "add-btn";
+      btn.textContent = "담기";
+      btn.addEventListener("click", () => {
+        const opt = sel.value;
+        const unit = (p.prices && p.prices[opt]) || p.price;
+        const existing = cart.find(x => x.id === p.id && x.option === opt);
+        if (existing) existing.qty += 1;
+        else cart.push({ id: p.id, name: p.name, option: opt, unit_price: unit, qty: 1 });
+        saveCart();
+        updateCartBar();
+        showToast(p.name + " 담았어요!");
+      });
+
+      foot.appendChild(priceEl);
+      foot.appendChild(btn);
+      card.appendChild(top);
+      card.appendChild(h3);
+      card.appendChild(desc);
+      card.appendChild(sel);
+      card.appendChild(foot);
+      grid.appendChild(card);
+    });
+  }
+
+  function updateKakaoText() {
+    const name = document.getElementById("fName").value.trim() || "가족";
+    const memo = document.getElementById("fMemo").value.trim();
+    const total = cart.reduce((s, x) => s + x.unit_price * x.qty, 0);
+    const lines = [
+      "[오늘도맛쓰고 주문서 - " + name + "]",
+      ...cart.map(i => "- " + i.name + " (" + i.option + ") × " + i.qty),
+      "총 금액: " + fmt(total),
+    ];
+    if (memo) lines.push("요청사항: " + memo);
+    lines.push("※ 음식·디저트는 재료 구매로 당일~2일 소요");
+    lines.push("입금: 토스뱅크 1908-9305-1446 (정다현)");
+    document.getElementById("kakaoText").textContent = lines.join("\n");
+  }
+
+  function updateCartBar() {
+    const bar = document.getElementById("cartBar");
+    const count = cart.reduce((s, x) => s + x.qty, 0);
+    const sub = cart.reduce((s, x) => s + x.unit_price * x.qty, 0);
+    const onMenu = document.getElementById("view-menu").style.display !== "none";
+    if (count === 0 || !onMenu) {
+      bar.classList.add("hidden");
+    } else {
+      bar.classList.remove("hidden");
+      document.getElementById("barCount").textContent = count + "개 선택됨";
+      document.getElementById("barTotal").textContent = fmt(sub);
+    }
+  }
+
+  function renderCart() {
+    const list = document.getElementById("cartList");
+    const summary = document.getElementById("cartSummary");
+    const checkout = document.getElementById("checkoutPanel");
+    list.innerHTML = "";
+    if (cart.length === 0) {
+      list.innerHTML = '<div class="empty">아직 고른 쿠폰이 없어요. 메뉴에서 골라 담아보세요!</div>';
+      summary.style.display = "none";
+      checkout.style.display = "none";
+      return;
+    }
+    let sub = 0;
+    cart.forEach((item, idx) => {
+      sub += item.unit_price * item.qty;
+      const row = document.createElement("div");
+      row.className = "cart-item";
+      const left = document.createElement("div");
+      const title = document.createElement("div");
+      title.style.fontWeight = "700";
+      title.style.fontSize = "14px";
+      title.textContent = item.name;
+      const opt = document.createElement("div");
+      opt.style.fontSize = "12px";
+      opt.style.color = "var(--muted)";
+      opt.textContent = item.option + " · " + fmt(item.unit_price);
+      left.appendChild(title);
+      left.appendChild(opt);
+
+      const qbox = document.createElement("div");
+      qbox.className = "qty-box";
+      const minus = document.createElement("button");
+      minus.className = "qty-btn";
+      minus.textContent = "-";
+      minus.onclick = () => {
+        item.qty -= 1;
+        if (item.qty <= 0) cart.splice(idx, 1);
+        saveCart();
+        renderCart();
+        updateCartBar();
+      };
+      const qtxt = document.createElement("span");
+      qtxt.style.fontWeight = "700";
+      qtxt.textContent = item.qty;
+      const plus = document.createElement("button");
+      plus.className = "qty-btn";
+      plus.textContent = "+";
+      plus.onclick = () => {
+        item.qty += 1;
+        saveCart();
+        renderCart();
+        updateCartBar();
+      };
+      qbox.appendChild(minus);
+      qbox.appendChild(qtxt);
+      qbox.appendChild(plus);
+      row.appendChild(left);
+      row.appendChild(qbox);
+      list.appendChild(row);
+    });
+    summary.style.display = "block";
+    checkout.style.display = "block";
+    document.getElementById("sumTotal").textContent = fmt(sub);
+    updateKakaoText();
+  }
+
+  async function loadOrders() {
+    const box = document.getElementById("ordersList");
+    box.innerHTML = '<div class="empty">주문 내역 불러오는 중...</div>';
+    try {
+      const res = await fetch("api/orders");
+      const data = await res.json();
+      role = data.role || role;
+      document.getElementById("ordersTabBtn").textContent = role === "owner" ? "사장님 주문관리" : "내 주문";
+      const orders = data.orders || [];
+      box.innerHTML = "";
+      if (orders.length === 0) {
+        box.innerHTML = '<div class="empty">아직 들어온 주문이 없어요!</div>';
+        return;
+      }
+      orders.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        const top = document.createElement("div");
+        top.className = "order-top";
+        const num = document.createElement("strong");
+        num.textContent = "#" + o.id + " · " + o.buyer_name + " (" + o.created_at + ")";
+        const st = document.createElement("span");
+        st.className = "status-pill" + (["진행중", "입금완료"].includes(o.status) ? " ok" : "");
+        st.textContent = o.status;
+        top.appendChild(num);
+        top.appendChild(st);
+
+        const itemsDiv = document.createElement("div");
+        itemsDiv.style.fontSize = "13px";
+        itemsDiv.style.marginBottom = "6px";
+        itemsDiv.textContent = (o.items || []).map(i => i.name + " [" + i.option + "] × " + i.qty).join(", ");
+
+        card.appendChild(top);
+        card.appendChild(itemsDiv);
+
+        if (o.memo) {
+          const memoDiv = document.createElement("div");
+          memoDiv.style.fontSize = "12px";
+          memoDiv.style.color = "var(--accent)";
+          memoDiv.style.fontWeight = "700";
+          memoDiv.textContent = "요청: " + o.memo;
+          card.appendChild(memoDiv);
+        }
+
+        const priceDiv = document.createElement("div");
+        priceDiv.style.fontSize = "14px";
+        priceDiv.style.fontWeight = "800";
+        priceDiv.style.marginTop = "6px";
+        priceDiv.textContent = "금액: " + fmt(o.total);
+        card.appendChild(priceDiv);
+
+        if (role === "owner") {
+          const actions = document.createElement("div");
+          actions.className = "status-actions";
+          ["접수대기", "진행중", "완료(입금대기)", "입금완료", "취소"].forEach(s => {
+            const b = document.createElement("button");
+            b.className = "mini-btn" + (o.status === s ? " active" : "");
+            b.textContent = s;
+            b.onclick = async () => {
+              await fetch("api/orders/" + o.id + "/status", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: s })
+              });
+              showToast("주문 #" + o.id + " → " + s);
+              loadOrders();
+            };
+            actions.appendChild(b);
+          });
+          card.appendChild(actions);
+        }
+        box.appendChild(card);
+      });
+    } catch (e) {
+      const localOrders = JSON.parse(localStorage.getItem("offline_orders") || "[]");
+      box.innerHTML = "";
+      if (localOrders.length === 0) {
+        box.innerHTML = '<div class="empty">아직 저장된 주문이 없어요!</div>';
+        return;
+      }
+      localOrders.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+        const top = document.createElement("div");
+        top.className = "order-top";
+        const num = document.createElement("strong");
+        num.textContent = "#" + o.id + " · " + o.buyer_name + " (" + o.created_at + ")";
+        const st = document.createElement("span");
+        st.className = "status-pill";
+        st.textContent = o.status;
+        top.appendChild(num); top.appendChild(st);
+        const itemsDiv = document.createElement("div");
+        itemsDiv.style.fontSize = "13px";
+        itemsDiv.textContent = (o.items || []).map(i => i.name + " [" + i.option + "] × " + i.qty).join(", ");
+        const priceDiv = document.createElement("div");
+        priceDiv.style.fontSize = "14px"; priceDiv.style.fontWeight = "800"; priceDiv.style.marginTop = "6px";
+        priceDiv.textContent = "금액: " + fmt(o.total);
+        card.appendChild(top); card.appendChild(itemsDiv); card.appendChild(priceDiv);
+        box.appendChild(card);
+      });
+    }
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.getElementById("view-menu").style.display = tab === "menu" ? "block" : "none";
+    document.getElementById("view-cart").style.display = tab === "cart" ? "block" : "none";
+    document.getElementById("view-orders").style.display = tab === "orders" ? "block" : "none";
+    if (tab === "cart") {
+      document.getElementById("justOrderedPanel").style.display = "none";
+      renderCart();
+    }
+    if (tab === "orders") loadOrders();
+    updateCartBar();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.getElementById("goCartBtn").addEventListener("click", () => switchTab("cart"));
+
+  document.querySelectorAll(".cat-pill").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".cat-pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      currentCat = b.dataset.cat;
+      renderProducts();
+    });
+  });
+
+  document.querySelectorAll(".who-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".who-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("fName").value = b.dataset.who;
+      updateKakaoText();
+    });
+  });
+  document.querySelectorAll(".chip-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      const inp = document.getElementById("fMemo");
+      const cur = inp.value.trim();
+      inp.value = cur ? cur + ", " + b.dataset.memo : b.dataset.memo;
+      updateKakaoText();
+    });
+  });
+  document.getElementById("fName").addEventListener("input", updateKakaoText);
+  document.getElementById("fMemo").addEventListener("input", updateKakaoText);
+
+  document.getElementById("placeOrderBtn").addEventListener("click", async () => {
+    const buyer_name = document.getElementById("fName").value.trim();
+    const memo = document.getElementById("fMemo").value.trim();
+    if (!buyer_name) {
+      showToast("누구신지(엄마/아빠/언니) 선택해 주세요!");
+      return;
+    }
+    try {
+      const res = await fetch("api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ buyer_name, memo, items: cart })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "주문에 실패했어요.");
+        return;
+      }
+      document.getElementById("orderedTotal").textContent = fmt(data.order.total);
+      cart = [];
+      saveCart();
+      renderCart();
+      updateCartBar();
+      document.getElementById("justOrderedPanel").style.display = "block";
+      showToast("주문 #" + data.order.id + " 접수 완료!");
+    } catch (e) {
+      const sub = cart.reduce((s, x) => s + x.unit_price * x.qty, 0);
+      const localOrders = JSON.parse(localStorage.getItem("offline_orders") || "[]");
+      const oid = localOrders.length + 1;
+      localOrders.unshift({ id: oid, buyer_name, memo, items: cart.slice(), total: sub, status: "접수대기", created_at: "방금" });
+      localStorage.setItem("offline_orders", JSON.stringify(localOrders));
+      document.getElementById("orderedTotal").textContent = fmt(sub);
+      cart = [];
+      saveCart();
+      renderCart();
+      updateCartBar();
+      document.getElementById("justOrderedPanel").style.display = "block";
+      showToast("오프라인 주문서 #" + oid + " 저장 완료! (카톡으로도 복사해 보세요)");
+    }
+  });
+
+  fetch("api/whoami").then(r => r.json()).then(d => {
+    role = d.role || "owner";
+    document.getElementById("ordersTabBtn").textContent = role === "owner" ? "사장님 주문관리" : "내 주문";
+  }).catch(() => {});
+
+  renderProducts();
+  updateCartBar();
+})();
+</script>
+</body>
+</html>
